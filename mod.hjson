@@ -1,0 +1,12 @@
+{
+	"displayName": "[#aaff88[]]Conveyance Reborn[[]]",
+	"subtitle": "[#88aa88[]]Transportation, anew.[[]]",
+	"name": "conveyance-reborn",
+	"author": "[#aa88ff[]][Tarlan][[]]",
+	"main": "conveyanceReborn.ConveyanceRebornMod",
+	"description": "[#88aa88[]]Treat what has been with respect, but never shun ingenuity.[[]]\n\n[#88aa88[]]Adds new distribution blocks to Serpulo, inspired by Erekir, though changed in some major ways.[[]]",
+	"version": 0.1,
+	"minGameVersion": 147,
+	"java": true,
+	"loadPriority": 1
+}

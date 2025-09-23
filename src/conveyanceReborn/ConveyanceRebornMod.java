@@ -13,7 +13,9 @@ import conveyanceReborn.content.EchoesItems;
 import conveyanceReborn.content.EchoesLiquids;
 import conveyanceReborn.content.EchoesStatusEffects;
 import conveyanceReborn.content.EchoesTechTree;
+import conveyanceReborn.content.EchoesTurrets;
 import conveyanceReborn.content.EchoesUnitTypes;
+import conveyanceReborn.content.EchoesWalls;
 import conveyanceReborn.type.EchoesLiquid;
 import conveyanceReborn.world.meta.EchoesAttribute;
 import mindustry.Vars;
@@ -71,28 +73,34 @@ public class ConveyanceRebornMod extends Mod{
 
     @Override
     public void loadContent(){
-        Log.info("Loading Conveyance Items...");
+        Log.info("Loading Echoes Items...");
         new EchoesItems();
 		EchoesItems.load();
-        Log.info("Loading Conveyance Attributes...");
+        Log.info("Loading Echoes Attributes...");
     	new EchoesAttribute();
 		EchoesAttribute.load();
-        Log.info("Loading Conveyance Status Effects...");
+        Log.info("Loading Echoes Status Effects...");
         EchoesFx.load();
         new EchoesStatusEffects();
 		EchoesStatusEffects.load();
-        Log.info("Loading Conveyance Liquids...");
+        Log.info("Loading Echoes Liquids...");
         new EchoesLiquids();
 		EchoesLiquids.load();
         Log.info("Loading Echoes Unit Types...");
         new EchoesUnitTypes();
         EchoesUnitTypes.load();
-        Log.info("Loading Conveyance Blocks...");
+        Log.info("Loading Echoes Blocks...");
         new EchoesBlocks();
 		EchoesBlocks.load();
-        Log.info("Loading Conveyance Tech Trees...");
+		Log.info("Loading Echoes Walls...");
+		new EchoesWalls();
+        EchoesWalls.load();
+        Log.info("Loading Echoes Turrets...");
+        new EchoesTurrets();
+        EchoesTurrets.load();
+        Log.info("Loading Echoes Tech Trees...");
         EchoesTechTree.load();
-        Log.info("Loaded Conveyance Reborn!");
+        Log.info("Loaded Echoes Reborn!");
         
         // Handle damage to buildings that contain damaging liquids
         

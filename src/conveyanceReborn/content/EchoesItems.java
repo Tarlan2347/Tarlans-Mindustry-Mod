@@ -4,6 +4,7 @@ import static mindustry.content.Items.erekirItems;
 import static mindustry.content.Items.serpuloItems;
 
 import arc.graphics.Color;
+import conveyanceReborn.graphics.EchoesPal;
 import mindustry.type.Item;
 
 public class EchoesItems {
@@ -98,24 +99,44 @@ public class EchoesItems {
     	}};
     	
     	/** Near-Endgame material. Overblown stats are intentional. The Ultimate Answer. */
-    	perialight = new Item("item-perialight", Color.valueOf("44ffdd")) {{
-    		localizedName = "Perialight";
+    	perialight = new Item("item-perialight", EchoesPal.perialightBright) {{
+    		localizedName = "[#8ceefa]Perialight[]";
+    		// The display name of the item. Defaults to a capitalized version of the internal name.
     		hardness = 42;
+    		// The drill tier required to mine this item, whether by hand or by tool.
+    		// 0 = no drill, 1 = copper, 2 = lead, 3 = titanium, 4 = thorium, 5+ = modded drills.
+    		// Perialight requires a tier 42 drill to mine 
     		cost = 42.0f;
+    		// 42 ticks added to build time, per item (later averaged with other costs).
+    		// For Perialight, it takes only 1.42 items (singular) to add a full second to build time.
+    		// For a block using 10 Perialight, it would take 14.2 seconds to build, just from the Perialight alone.
+    		// 100 Perialight -> 142 seconds, or 2 minutes and 22 seconds, just from the Perialight alone.
     		healthScaling = 42.0f;
+    		// Block health is multiplied by 1 + scaling, summed with any other item type boosts.
+    		// For parialight alone, this adds 4200% health, or 42x the health (100hp -> 4200hp).
     		
     		flammability = 42.0f;
+    		// Flammability of 0.3 or above is considered flammable, and acts as a multiplier for power output in generators, as well as the length and damage of fires.
+    		// A common ouput of 60pu/s from coal becomes 2520pu/s with perialight, at 42.0f flammability.
     		explosiveness = 42.0f;
+    		// Explosiveness determines the explosiveness when set on fire, and the explosiveness when a container full of the item is destroyed.
+    		// Explosiveness also causes the generator suffer damage when used as fuel, depending on the rate.
     		radioactivity = 42.0f;
+    		// Radioactivity directly scales the power output of RTG reactors.
     		charge = 42.0f;
+    		// Charge seems to do very little, however explosions release lightning if charge is high.
     		
     		buildable = true;
+    		// If true, this material is used by buildings. If false, this material will be incinerated in certain cores.
     		lowPriority = false;
+    		// If true, this item is of the lowest priority to drills
     		alwaysUnlocked = true;
+    		// Always unlocked in research.
     		hidden = false;
+    		// Hidden items do not appear in the build menu and cannot be used in building construction.
     	}};
     	
-        erekirItems.addAll();
+        erekirItems.addAll(perialight);
         serpuloItems.addAll();
     }
 }

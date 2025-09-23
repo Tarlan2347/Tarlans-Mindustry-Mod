@@ -37,7 +37,7 @@ public class EchoesLiquid extends Liquid {
     // --- Unit damage filters ---
     /** Damage non-hovering, non-flying units. */
     public boolean unitAffectsGround = true;
-    /** Damage hovering ground units (e.g., “hover” types that still aren’t flying). */
+    /** Damage hovering ground units (e.g., "hover" types that still aren't flying). */
     public boolean unitAffectsHover = true;
     /** Damage flying units. */
     public boolean unitAffectsFlying = false;
@@ -165,7 +165,7 @@ public class EchoesLiquid extends Liquid {
 
         var t = u.type(); // UnitType
         boolean flying = u.isFlying() || (t != null && t.flying);
-        // treat hover as distinct from flying; many hover units aren’t “flying”
+        // treat hover as distinct from flying; many hover units aren't "flying"
         boolean hover  = !flying && (t != null && t.hovering);
         boolean ground = !flying && !hover; // the rest
 
